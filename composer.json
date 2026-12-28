@@ -1,0 +1,5 @@
+{
+ "name":"its2pawan/portfolio-php",
+ "description":"Pawan Kumar (Its2Pawan) — Vibe Coder portfolio, PHP 8.3 + 3dnativWeb",
+ "require":{"php":"^8.3"}
+}
