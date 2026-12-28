@@ -85,3 +85,70 @@ footer p{margin:0}.mono{font-family:"JetBrains Mono",monospace}
 @media(max-width:420px){.glass-nav nav a:nth-child(2){display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}
 .js .reveal{opacity:1;transform:none;transition:none}.card:hover{transform:none}}
+
+/* === Fix 2026-12-28: mobile nav fit, CSS icons (no emoji/unicode symbols), tight cards === */
+html,body{overflow-x:clip}
+.glass-nav{width:max-content;max-width:calc(100vw - 20px);flex-wrap:nowrap;white-space:nowrap;
+background:linear-gradient(180deg,rgba(255,255,255,.72),rgba(255,255,255,.48));
+box-shadow:0 12px 36px rgba(0,0,0,.14),0 2px 8px rgba(0,0,0,.06),inset 0 1px 0 rgba(255,255,255,.8),inset 0 -1px 0 rgba(255,255,255,.25),inset 0 0 0 .5px rgba(255,255,255,.35)}
+.brand{gap:8px;flex:none}
+.brand::before{content:"";width:22px;height:22px;border-radius:7px;flex:none;
+background:conic-gradient(from 210deg,#0071e3,#64d2ff,#30d158,#0071e3);
+box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 2px 6px rgba(0,113,227,.35)}
+.glass-nav nav{flex:none}
+.glass-nav nav a{flex:none;transition:background .2s var(--ease),color .2s var(--ease)}
+.glass-nav nav a:active{background:rgba(0,0,0,.08);color:var(--text)}
+.nav-cta{flex:none;gap:7px;box-shadow:0 4px 14px rgba(0,113,227,.35),inset 0 1px 0 rgba(255,255,255,.35)}
+.nav-cta::before{content:"";width:13px;height:13px;border-radius:50%;flex:none;
+border:2px solid rgba(255,255,255,.95);border-top-color:transparent;transform:rotate(45deg)}
+/* CSS chevron icon (borders, no unicode) */
+.chev{display:inline-block;width:7px;height:7px;margin-left:7px;flex:none;vertical-align:2px;
+border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg);
+transition:transform .25s var(--ease)}
+a:hover .chev{transform:rotate(45deg) translate(1.5px,-1.5px)}
+.chev-light{border-color:#fff}
+/* CSS live dot with pulse ring */
+.live-dot{position:relative;display:inline-block;width:8px;height:8px;border-radius:50%;
+background:#30d158;flex:none;margin-right:8px;vertical-align:1px}
+.live-dot::after{content:"";position:absolute;inset:-4px;border-radius:50%;
+border:1.5px solid rgba(48,209,88,.7);animation:dotpulse 2s var(--ease) infinite}
+@keyframes dotpulse{0%{transform:scale(.55);opacity:1}70%,100%{transform:scale(1.25);opacity:0}}
+/* Hero: attractive top area */
+.hero{position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+background:radial-gradient(560px 320px at 18% 8%,rgba(100,210,255,.28),transparent 65%),
+radial-gradient(620px 340px at 84% 16%,rgba(48,209,88,.18),transparent 65%),
+radial-gradient(520px 300px at 50% 105%,rgba(0,113,227,.16),transparent 65%)}
+.hero>*{position:relative}
+.hero-pill{display:inline-flex;align-items:center;gap:2px;font-size:15px;font-weight:600;color:#424245;
+background:rgba(255,255,255,.6);backdrop-filter:blur(18px) saturate(180%);-webkit-backdrop-filter:blur(18px) saturate(180%);
+padding:9px 16px;border-radius:999px;margin-bottom:22px;
+box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 0 0 .5px rgba(0,0,0,.06),0 4px 16px rgba(0,0,0,.06)}
+.btn{gap:2px;box-shadow:0 8px 24px rgba(0,113,227,.32),inset 0 1px 0 rgba(255,255,255,.35)}
+.learn{gap:2px;font-weight:500}
+.stage-tag{display:inline-flex;align-items:center}
+/* Cards: no dead space */
+.grid{align-items:start}
+.card{padding:24px 22px;box-shadow:0 2px 14px rgba(0,0,0,.04)}
+.card-meta{margin-bottom:10px}
+.card h3{font-size:24px;margin-bottom:8px}
+.card a{margin-top:8px;font-weight:500;gap:2px}
+.links a{gap:2px}
+@media(max-width:720px){
+.glass-nav{gap:2px;padding:5px 5px 5px 12px;top:max(10px,env(safe-area-inset-top))}
+.brand{font-size:15px;padding-right:2px;gap:6px}
+.brand::before{width:20px;height:20px;border-radius:6px}
+.glass-nav nav a{padding:0 8px;font-size:13px}
+.nav-cta{padding:0 13px;font-size:13.5px;gap:6px}
+section{padding:64px 18px}.hero{padding-top:128px}
+.grid{gap:14px;margin-top:36px}
+.card{padding:20px 18px;border-radius:20px}
+.card h3{font-size:22px}.card p{font-size:15px;line-height:1.5}
+.chips{gap:9px;margin-top:34px}
+.chips li{padding:10px 16px;font-size:14.5px}
+.tile{padding:20px 18px;min-height:0}
+.links a{padding:10px 18px;font-size:15px}
+}
+@media(max-width:520px){.glass-nav nav a:nth-child(2),.glass-nav nav a:nth-child(4){display:none}}
+@media(max-width:340px){.brand{font-size:14px}.glass-nav nav a{padding:0 7px}}
+@media(prefers-reduced-motion:reduce){.live-dot::after{animation:none;opacity:0}}
