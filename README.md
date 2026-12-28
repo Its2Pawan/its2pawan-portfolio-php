@@ -19,3 +19,13 @@ document root = repo root. Verify live URL + /api/health.php after deploy.
 
 ## Texture assets
 Realistic PBR textures from ambientCG (CC0 1.0, credit optional), downloaded 2026-12-28 as 1K JPG, resized/optimized and embedded base64 in `assets/js/textures.js` (no hotlink): Grass001, Rock030, Bark012, Foliage001 (color + NormalGL maps).
+
+## Background world (3d-game-libraries skill)
+Fixed full-page Three.js WebGL2 canvas behind Apple-style overlay sections.
+Used: GLSL sky/water shaders, clean-room simplex FBM terrain, InstancedMesh
+trees/rocks/grass, ambientCG CC0 PBR textures, PMREM procedural environment
+(HDRI-look), ACES + sprite glow (bloom-look), VSM soft shadows, LOD detail
+group, GSAP-look easing (own code), adaptive pixelRatio.
+Not used: Babylon/PlayCanvas/Rapier/Blender/Mixamo/Substance/WebGPU/
+postprocessing passes — one page par sab load karna performance trash hoga.
+Skill reference: ~/workspace/custom-skills/3d-game-libraries/SKILL.md

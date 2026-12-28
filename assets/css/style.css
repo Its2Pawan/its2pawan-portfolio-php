@@ -164,3 +164,22 @@ section{padding:64px 18px}.hero{padding-top:128px}
 .tile b{font-size:clamp(34px,10vw,44px)}
 .tile span{font-size:15px}
 }
+
+/* === Background world 2026-12-28: fixed full-page 3D canvas, Apple overlay readable === */
+#scene{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;pointer-events:none}
+body{background:#0d1622}
+main,footer{position:relative;z-index:1}
+.hero{background:linear-gradient(rgba(255,255,255,.86),rgba(245,245,247,.80))}
+.dark{background:rgba(0,0,0,.58)}
+#stack{background:rgba(0,0,0,.80)}
+.stats-sec{background:rgba(255,255,255,.93)}
+.light{background:rgba(245,245,247,.92)}
+.stage{background:transparent;border:1px solid rgba(255,255,255,.22);
+box-shadow:inset 0 0 0 .5px rgba(255,255,255,.12),inset 0 -60px 90px rgba(0,0,0,.35),0 24px 60px rgba(0,0,0,.35)}
+.stage canvas{position:absolute}
+footer{background:rgba(245,245,247,.94)}
+.no-webgl .hero{background:linear-gradient(#fff,var(--surface))}
+.no-webgl .dark{background:#000}.no-webgl .light{background:var(--surface)}
+.no-webgl .stats-sec{background:#fff}
+@media(max-width:720px){.hero{background:linear-gradient(rgba(255,255,255,.90),rgba(245,245,247,.86))}
+.dark{background:rgba(0,0,0,.66)}#stack{background:rgba(0,0,0,.86)}}

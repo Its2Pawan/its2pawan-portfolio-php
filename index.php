@@ -1,9 +1,10 @@
-<?php declare(strict_types=1); $s=require __DIR__.'/data/site.php'; $v='20261228-tex1'; ?>
+<?php declare(strict_types=1); $s=require __DIR__.'/data/site.php'; $v='20261228-bgworld1'; ?>
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title><?=htmlspecialchars($s['title'])?></title><meta name="description" content="<?=htmlspecialchars($s['tagline'])?>">
 <link rel="preload" href="assets/fonts/InstrumentSans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css?v=<?=$v?>"></head><body>
 <a class="skip" href="#work">Skip to work</a>
+<canvas id="scene" aria-hidden="true"></canvas>
 <div class="scroll-edge" aria-hidden="true"></div>
 <header class="glass-nav"><a class="brand" href="#">Its2Pawan</a>
 <nav aria-label="Primary"><a href="#work">Work</a><a href="#world">World</a><a href="#stack">Stack</a><a href="#contact">Contact</a></nav>
@@ -19,8 +20,8 @@
 <section id="world" class="dark reveal-section">
 <p class="eyebrow dark-eyebrow">The world</p>
 <h2>Real light.<br><span class="grad">Real depth.</span></h2>
-<p class="sub dark-sub">A smooth, realistic 3D world — real CC0 PBR textures, glass, fog and cinematic light. Scroll, and the camera moves with you.</p>
-<div class="stage" aria-hidden="true"><canvas id="scene"></canvas><p class="stage-tag"><span class="live-dot" aria-hidden="true"></span>Live 3D world, scroll to move</p></div>
+<p class="sub dark-sub">The world behind this whole page — GLSL aurora sky, simplex-noise terrain, real CC0 PBR textures, glass and cinematic light. Scroll, and the camera moves with you.</p>
+<div class="stage" aria-hidden="true"><p class="stage-tag"><span class="live-dot" aria-hidden="true"></span>Live background world · Three.js WebGL2 · GLSL sky</p></div>
 </section>
 <section class="stats-sec" aria-label="Highlights">
 <div class="bento">
@@ -48,6 +49,6 @@
 <ul class="links reveal"><?php foreach($s['links'] as $l): ?><li><a href="<?=htmlspecialchars($l[1])?>"><?=htmlspecialchars($l[0])?><span class="chev" aria-hidden="true"></span></a></li><?php endforeach; ?></ul>
 </section>
 </main>
-<footer><p>Pawan Kumar (Its2Pawan) — Vibe Coder</p><p class="mono">PHP <?=PHP_VERSION?> · Apple-style design · local fonts</p></footer>
+<footer><p>Pawan Kumar (Its2Pawan) — Vibe Coder</p><p class="mono">PHP <?=PHP_VERSION?> · Apple-style design · local fonts · background world</p></footer>
 <script src="assets/js/reveal.js?v=<?=$v?>" defer></script>
 <script type="module" src="assets/js/scene.js?v=<?=$v?>"></script></body></html>
