@@ -1,7 +1,7 @@
 /* Its2Pawan — scroll-morph scene (coffee-reel flavor morph, clean-room).
    Scroll = master timeline: har section ek "flavor" hai — accent, fog, hero
    position/scale/color aur floating orbs smoothly morph hote hain (lerp/damp).
-   Picker se manual background, Auto = scroll morph wapas. */
+   Clean UI — the scene morphs automatically with scroll. */
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const rootStyle = document.documentElement.style;
 
@@ -78,21 +78,6 @@ const ACTS = [
   { accent:0xf5a524, fog:0x171008, hero:[-2.9,.5,-2], scale:.95,  cam:[.4,1.4,7.8],spin:.3,  pts:.4,  grid:false, mode:4 },
   { accent:0x2dd4bf, fog:0x08121a, hero:[0,.7,-3],    scale:1.12, cam:[0,1.1,8.4], spin:.45, pts:.9,  grid:false, mode:2 },
 ];
-const MODES = {
-  aurora:{accent:0x2dd4bf,fog:0x0c0f0e,pts:.5,grid:false,mode:0},
-  stars:{accent:0x22d3ee,fog:0x081014,pts:1,grid:false,mode:1},
-  rain:{accent:0x2dd4bf,fog:0x08121a,pts:.9,grid:false,mode:2},
-  grid:{accent:0x2dd4bf,fog:0x0c0f0e,pts:.25,grid:true,mode:3},
-  sunset:{accent:0xf5a524,fog:0x171008,pts:.35,grid:false,mode:4},
-  void:{accent:0x5c665f,fog:0x000000,pts:.08,grid:false,mode:5},
-};
-let manual = null; // null = auto scroll morph
-const pickerBtns = document.querySelectorAll('[data-bg]');
-pickerBtns.forEach(b => b.addEventListener('click', () => {
-  manual = b.dataset.bg === 'auto' ? null : b.dataset.bg;
-  pickerBtns.forEach(x => { const on = x === b;
-    x.classList.toggle('active', on); x.setAttribute('aria-pressed', on); });
-}));
 
 /* ---------- WebGL scene (graceful fallback) ---------- */
 let THREE;
@@ -163,9 +148,6 @@ function initScene(THREE) {
   const damp = (a, b, l, dt) => a + (b - a) * (1 - Math.exp(-l * dt));
 
   function targets() {
-    if (manual) { const m = MODES[manual];
-      return { accent:m.accent, fog:m.fog, hero:ACTS[0].hero, cam:ACTS[0].cam,
-               scale:1, spin:.4, pts:m.pts, grid:m.grid, mode:m.mode, rain:manual==='rain' }; }
     const f = Math.min(ACTS.length - 1.001, Math.max(0, scrollP * (ACTS.length - 1)));
     const i = Math.floor(f), t = f - i, A = ACTS[i], B = ACTS[Math.min(i+1, ACTS.length-1)];
     const L = (a, b) => a + (b - a) * t;

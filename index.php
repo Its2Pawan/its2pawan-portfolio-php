@@ -10,7 +10,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305070c'/%3E%3Ccircle cx='32' cy='32' r='15' fill='none' stroke='%232dd4bf' stroke-width='6'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=20261228e">
+<link rel="stylesheet" href="assets/css/style.css?v=20261228f">
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script>
 </head><body>
 <a class="skip" href="#work">Skip to work</a>
@@ -21,10 +21,6 @@
  <nav aria-label="Sections"><?php foreach(['Work'=>'#work','Skills'=>'#skills','About'=>'#about','Contact'=>'#contact'] as $l=>$h): ?><a href="<?=$h?>" data-nav="<?=$h?>"><?=$l?></a><?php endforeach; ?></nav>
  <a class="gh-pill" href="https://github.com/Its2Pawan" target="_blank" rel="noopener"><i class="ic ic-code" aria-hidden="true"></i><span>GitHub</span></a>
 </header>
-<div class="bg-picker" role="group" aria-label="Background scene">
- <button data-bg="auto" class="active" aria-pressed="true"><i class="dot dot-auto"></i>Auto</button>
- <?php foreach($site['backgrounds'] as $b): ?><button data-bg="<?=$b?>" aria-pressed="false"><i class="dot dot-<?=$b?>"></i><?=ucfirst($b)?></button><?php endforeach; ?>
-</div>
 <main id="top">
  <section class="hero act" data-act="0">
   <p class="badge reveal"><i class="pulse" aria-hidden="true"></i><?=e($site['location'])?> · PHP 8.3 · 3dnativWeb</p>
@@ -58,7 +54,7 @@
   <p class="eyebrow reveal">02 · Stack</p>
   <h2 class="kinetic" data-kinetic>Tools of<br><span class="outline">the build</span></h2>
   <div class="chips reveal"><?php foreach($site['skills'] as $s): ?><span><i class="chip-dot" aria-hidden="true"></i><?=e($s)?></span><?php endforeach; ?></div>
-  <p class="sub reveal">Scroll karte jao — background har section ke saath flavor ki tarah morph hota hai. Neeche picker se Aurora, Stars, Rain, Grid, Sunset ya Void khud bhi chun sakte ho.</p>
+  <p class="sub reveal">Every section shifts the scene — colour, light and camera move with your scroll.</p>
  </section>
  <section id="about" class="act act-short" data-act="3">
   <p class="eyebrow reveal">03 · About</p>
@@ -82,5 +78,5 @@
   <footer class="mono">© <?=date('Y')?> Pawan Kumar (Its2Pawan) — Vibe Coder · PHP <?=PHP_VERSION?> · <a href="#top">Back to top ↑</a></footer>
  </section>
 </main>
-<script type="module" src="assets/js/scene.js?v=20261228e"></script>
+<script type="module" src="assets/js/scene.js?v=20261228f"></script>
 </body></html>

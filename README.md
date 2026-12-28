@@ -1,7 +1,7 @@
 # Its2Pawan Portfolio — PHP 8.3 + 3dnativWeb
 
 Pawan Kumar (Its2Pawan) — Vibe Coder. Multi-file PHP 8.3 portfolio with cinematic
-Three.js background (Aurora / Stars / Rain / Grid / Sunset / Void picker), scroll camera,
+Three.js background with automatic scroll morph, scroll camera,
 project cards from PHP data, health endpoint.
 
 ## Run

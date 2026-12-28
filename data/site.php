@@ -21,5 +21,4 @@ return [
   ['Colab Notebooks','AI','Local coding model on Colab: Qwen2.5-Coder GGUF, OpenAI-compatible server, Claude Code env.','https://github.com/Its2Pawan/colab-notebooks','GitHub'],
  ],
  'skills'=>['PHP 8.3','Node.js','Python','Java / Paper','TypeScript','Three.js / WebGL','GLSL','GSAP','Discord.js','Pterodactyl','Vercel','GitHub Actions'],
- 'backgrounds'=>['aurora','stars','rain','grid','sunset','void'],
 ];
