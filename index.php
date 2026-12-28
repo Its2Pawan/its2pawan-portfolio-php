@@ -6,11 +6,11 @@
 <meta name="description" content="<?=e($site['tagline'])?>">
 <meta property="og:title" content="<?=e($site['title'])?>">
 <meta property="og:description" content="<?=e($site['tagline'])?>">
-<meta name="theme-color" content="#05070c">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305070c'/%3E%3Ccircle cx='32' cy='32' r='15' fill='none' stroke='%237c5cff' stroke-width='6'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23fff'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0c0f0e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305070c'/%3E%3Ccircle cx='32' cy='32' r='15' fill='none' stroke='%232dd4bf' stroke-width='6'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/style.css?v=20261228e">
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script>
 </head><body>
 <a class="skip" href="#work">Skip to work</a>
@@ -82,5 +82,5 @@
   <footer class="mono">© <?=date('Y')?> Pawan Kumar (Its2Pawan) — Vibe Coder · PHP <?=PHP_VERSION?> · <a href="#top">Back to top ↑</a></footer>
  </section>
 </main>
-<script type="module" src="assets/js/scene.js"></script>
+<script type="module" src="assets/js/scene.js?v=20261228e"></script>
 </body></html>

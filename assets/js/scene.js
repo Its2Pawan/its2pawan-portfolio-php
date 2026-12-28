@@ -37,7 +37,13 @@ const revealIO = new IntersectionObserver(es => es.forEach(e => {
   e.target.querySelectorAll?.('.stats strong').forEach(countUp);
   if (e.target.classList.contains('stats')) e.target.querySelectorAll('strong').forEach(countUp);
 }), { threshold: 0.18, rootMargin: '0px 0px -6% 0px' });
-document.querySelectorAll('.reveal,.kinetic,.chips,.links').forEach(el => revealIO.observe(el));
+document.documentElement.classList.add('js');
+document.querySelectorAll('.reveal,.kinetic,.chips,.links').forEach(el => {
+  revealIO.observe(el);
+  const r = el.getBoundingClientRect();
+  if (r.top < innerHeight && r.bottom > 0) el.classList.add('in');
+});
+setTimeout(()=>document.querySelectorAll('.hero .reveal,.hero .kinetic').forEach(el=>el.classList.add('in')),900);
 function countUp(el) {
   const end = parseInt(el.textContent, 10); if (!end || reduced) return;
   const t0 = performance.now();
@@ -66,19 +72,19 @@ document.querySelectorAll('section[id]').forEach(s => navIO.observe(s));
 
 /* ---------- flavor acts: one per section (scroll morph targets) ---------- */
 const ACTS = [
-  { accent:0x7c5cff, fog:0x05070c, hero:[3.15,.25,-1.2], scale:.92,    cam:[0,1.6,9],   spin:.38, pts:.5,  grid:false, mode:0 },
-  { accent:0x3355ff, fog:0x02030a, hero:[-3.1,.4,-2], scale:.82,  cam:[.6,1.2,7.6],spin:.55, pts:1,   grid:false, mode:1 },
-  { accent:0x00e5a0, fog:0x04120d, hero:[3,.1,-2.4],  scale:.9,   cam:[-.5,1,7.2], spin:.7,  pts:.3,  grid:true,  mode:3 },
-  { accent:0xff7a3c, fog:0x1a0b18, hero:[-2.9,.5,-2], scale:.95,  cam:[.4,1.4,7.8],spin:.3,  pts:.4,  grid:false, mode:4 },
-  { accent:0x1e90ff, fog:0x061018, hero:[0,.7,-3],    scale:1.12, cam:[0,1.1,8.4], spin:.45, pts:.9,  grid:false, mode:2 },
+  { accent:0x2dd4bf, fog:0x0c0f0e, hero:[3.15,.25,-1.2], scale:.92,    cam:[0,1.6,9],   spin:.38, pts:.5,  grid:false, mode:0 },
+  { accent:0x22d3ee, fog:0x081014, hero:[-3.1,.4,-2], scale:.82,  cam:[.6,1.2,7.6],spin:.55, pts:1,   grid:false, mode:1 },
+  { accent:0x2dd4bf, fog:0x0a1210, hero:[3,.1,-2.4],  scale:.9,   cam:[-.5,1,7.2], spin:.7,  pts:.3,  grid:true,  mode:3 },
+  { accent:0xf5a524, fog:0x171008, hero:[-2.9,.5,-2], scale:.95,  cam:[.4,1.4,7.8],spin:.3,  pts:.4,  grid:false, mode:4 },
+  { accent:0x2dd4bf, fog:0x08121a, hero:[0,.7,-3],    scale:1.12, cam:[0,1.1,8.4], spin:.45, pts:.9,  grid:false, mode:2 },
 ];
 const MODES = {
-  aurora:{accent:0x7c5cff,fog:0x05070c,pts:.5,grid:false,mode:0},
-  stars:{accent:0x3355ff,fog:0x02030a,pts:1,grid:false,mode:1},
-  rain:{accent:0x1e90ff,fog:0x061018,pts:.9,grid:false,mode:2},
-  grid:{accent:0x00e5a0,fog:0x05070c,pts:.25,grid:true,mode:3},
-  sunset:{accent:0xff7a3c,fog:0x1a0b18,pts:.35,grid:false,mode:4},
-  void:{accent:0x3a3a66,fog:0x000000,pts:.08,grid:false,mode:5},
+  aurora:{accent:0x2dd4bf,fog:0x0c0f0e,pts:.5,grid:false,mode:0},
+  stars:{accent:0x22d3ee,fog:0x081014,pts:1,grid:false,mode:1},
+  rain:{accent:0x2dd4bf,fog:0x08121a,pts:.9,grid:false,mode:2},
+  grid:{accent:0x2dd4bf,fog:0x0c0f0e,pts:.25,grid:true,mode:3},
+  sunset:{accent:0xf5a524,fog:0x171008,pts:.35,grid:false,mode:4},
+  void:{accent:0x5c665f,fog:0x000000,pts:.08,grid:false,mode:5},
 };
 let manual = null; // null = auto scroll morph
 const pickerBtns = document.querySelectorAll('[data-bg]');
@@ -108,24 +114,24 @@ function initScene(THREE) {
   camera.position.set(0, 1.6, 9);
   scene.add(new THREE.HemisphereLight(0x8ea2ff, 0x0a0c18, 1.2));
   const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(4,6,6); scene.add(key);
-  const rim = new THREE.PointLight(0x7c5cff, 60); rim.position.set(-5,2,-3); scene.add(rim);
+  const rim = new THREE.PointLight(0x2dd4bf, 26); rim.position.set(-5,2,-3); scene.add(rim);
 
   const hero = new THREE.Mesh(
     new THREE.TorusKnotGeometry(1.55, .48, mobile() ? 140 : 220, 28),
-    new THREE.MeshPhysicalMaterial({ color:0xb79cff, metalness:.3, roughness:.16, clearcoat:1, emissive:0x7c5cff, emissiveIntensity:.16 }));
+    new THREE.MeshPhysicalMaterial({ color:0xd7e6f2, metalness:.35, roughness:.28, clearcoat:.7, emissive:0x2dd4bf, emissiveIntensity:.05 }));
   scene.add(hero);
   const shell = new THREE.Mesh(new THREE.IcosahedronGeometry(3.4, 3), new THREE.ShaderMaterial({
     transparent:true, side:THREE.BackSide, depthWrite:false,
-    uniforms:{ uTime:{value:0}, uAccent:{value:new THREE.Color(0x7c5cff)}, uMode:{value:0} },
+    uniforms:{ uTime:{value:0}, uAccent:{value:new THREE.Color(0x2dd4bf)}, uMode:{value:0} },
     vertexShader:'varying vec3 vP; void main(){vP=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
     fragmentShader:`precision highp float; varying vec3 vP; uniform float uTime; uniform vec3 uAccent; uniform float uMode;
       float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
       float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
       void main(){ float a=n(vP.xy*1.3+uTime*.12)*n(vP.zy*1.1-uTime*.09);
         vec3 col=uAccent*(a*1.05+.08);
-        if(uMode>3.5&&uMode<4.5) col=mix(vec3(.9,.35,.12),vec3(.25,.1,.55),clamp(vP.y*.25+.5,0.,1.))*(.5+a);
+        if(uMode>3.5&&uMode<4.5) col=mix(vec3(.96,.65,.14),vec3(.08,.35,.32),clamp(vP.y*.25+.5,0.,1.))*(.5+a);
         if(uMode>4.5) col*=0.04;
-        gl_FragColor=vec4(col,0.66);}`}));
+        gl_FragColor=vec4(col,0.30);}`}));
   scene.add(shell);
 
   /* floating ingredient orbs (coffee-reel style) orbiting the hero */
@@ -133,8 +139,8 @@ function initScene(THREE) {
   const orbGeo = new THREE.SphereGeometry(.21, 24, 24);
   for (let i = 0; i < (mobile() ? 7 : 12); i++) {
     const m = new THREE.Mesh(orbGeo, new THREE.MeshPhysicalMaterial({
-      color:0x7c5cff, metalness:.2, roughness:.25, clearcoat:1,
-      emissive:0x7c5cff, emissiveIntensity:.85 }));
+      color:0x2dd4bf, metalness:.2, roughness:.3, clearcoat:.7,
+      emissive:0x2dd4bf, emissiveIntensity:.35 }));
     m.userData = { r: 2.5 + Math.random()*1.5, sp: .25 + Math.random()*.5,
                    ph: Math.random()*Math.PI*2, y: (Math.random()-.5)*2.4, s: .6 + Math.random()*.9 };
     m.scale.setScalar(m.userData.s); scene.add(m); orbs.push(m);
@@ -147,7 +153,7 @@ function initScene(THREE) {
   const points = new THREE.Points(pg, new THREE.PointsMaterial({
     color:0xbdc6ff, size:.055, transparent:true, opacity:.5 }));
   scene.add(points);
-  const grid = new THREE.GridHelper(60, 60, 0x7c5cff, 0x1b2140);
+  const grid = new THREE.GridHelper(60, 60, 0x2dd4bf, 0x1b2140);
   grid.position.y = -3.4; grid.visible = false; scene.add(grid);
 
   const cur = { accent:new THREE.Color(ACTS[0].accent), fog:new THREE.Color(ACTS[0].fog),
@@ -188,22 +194,22 @@ function initScene(THREE) {
     const tg = targets(), l = reduced ? 30 : 3.2;
     cur.accent.lerp(tmpA.set(tg.accent), 1 - Math.exp(-l*dt));
     cur.fog.lerp(tmpA.set(tg.fog), 1 - Math.exp(-l*dt));
-    const hx = mobile() ? tg.hero[0]*.42 : tg.hero[0];
-    const hy = mobile() ? tg.hero[1] + 1.35 : tg.hero[1];
+    const hx = mobile() ? 1.3 : tg.hero[0];
+    const hy = mobile() ? tg.hero[1] + 1.5 : tg.hero[1];
     cur.hero.x = damp(cur.hero.x, hx, l, dt);
     cur.hero.y = damp(cur.hero.y, hy, l, dt);
-    cur.hero.z = damp(cur.hero.z, tg.hero[2], l, dt);
+    cur.hero.z = damp(cur.hero.z, mobile() ? tg.hero[2]-1.3 : tg.hero[2], l, dt);
     cur.cam.x = damp(cur.cam.x, tg.cam[0], l, dt);
     cur.cam.y = damp(cur.cam.y, tg.cam[1], l, dt);
     cur.cam.z = damp(cur.cam.z, mobile() ? tg.cam[2]*1.22 : tg.cam[2], l, dt);
-    cur.scale = damp(cur.scale, tg.scale * (mobile() ? .7 : 1), l, dt);
+    cur.scale = damp(cur.scale, tg.scale * (mobile() ? .55 : .88), l, dt);
     cur.spin = damp(cur.spin, tg.spin, l, dt);
     cur.pts = damp(cur.pts, tg.pts, l, dt);
 
     hero.position.set(cur.hero.x, cur.hero.y + (reduced ? 0 : Math.sin(t*1.2)*.16), cur.hero.z);
     hero.scale.setScalar(cur.scale);
     if (!reduced) { hero.rotation.y += dt * cur.spin; hero.rotation.x += dt * cur.spin * .62; }
-    hero.material.color.copy(cur.accent).lerp(tmpA.set(0xffffff), .72);
+    hero.material.color.copy(cur.accent).lerp(tmpA.set(0xffffff), .86);
     hero.material.emissive.copy(cur.accent);
     rim.color.copy(cur.accent);
     shell.material.uniforms.uTime.value = t;
