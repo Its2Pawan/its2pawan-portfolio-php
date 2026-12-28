@@ -1,7 +1,7 @@
-<?php declare(strict_types=1); $s=require __DIR__.'/data/site.php'; $v='20261228-original'; ?>
+<?php declare(strict_types=1); $s=require __DIR__.'/data/site.php'; $v='20261228-cyber-smooth'; ?>
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title><?=htmlspecialchars($s['title'])?></title><meta name="description" content="<?=htmlspecialchars($s['tagline'])?>">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;900&family=Space+Grotesk:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css?v=<?=$v?>"></head><body>
 <a class="skip" href="#work">Skip to work</a>
 <header><a class="brand" href="#"><span class="mark"></span>Its2Pawan</a><nav><a href="#work">Work</a><a href="#stack">Stack</a><a href="#contact">Contact</a></nav><a class="gh" href="https://github.com/Its2Pawan">GitHub ↗</a></header>
