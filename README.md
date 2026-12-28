@@ -29,3 +29,11 @@ group, GSAP-look easing (own code), adaptive pixelRatio.
 Not used: Babylon/PlayCanvas/Rapier/Blender/Mixamo/Substance/WebGPU/
 postprocessing passes — one page par sab load karna performance trash hoga.
 Skill reference: ~/workspace/custom-skills/3d-game-libraries/SKILL.md
+
+## Audit fix 2026-12-28
+Mobile menu toggle (aria-expanded/Escape/tap-outside, no hidden links), balanced
+bento/work grids, destination link labels, GitHub SVG nav icon, dark-section
+glass nav, WebGL fallback (CSS aurora + static-preview tag, context-lost
+handling, deferred scene init), faster reveals, external links target/rel,
+fonts split to assets/css/fonts.css, favicon/OG/Twitter/canonical, sitemap.xml,
+robots.txt, custom 404.php, clean footer.

@@ -7,9 +7,19 @@
 // GSAP-look easing (own easing code, GSAP not vendored), adaptive pixelRatio.
 // NOT used here: Babylon/PlayCanvas/Rapier/Blender/Mixamo/Substance/WebGPU/postprocessing passes —
 // one page par sab load karna trash performance hoga. Fixed full-page canvas, content overlay upar.
-import * as THREE from './vendor/three.module.min.js';
-import {TEX} from './textures.js';
 const canvas=document.getElementById('scene');
+// --- WebGL fallback: CSS aurora stage + honest tag, no blank black box / green dot ---
+function webglFallback(){canvas.style.display='none';document.body.classList.add('no-webgl');
+ const tag=document.querySelector('.stage-tag');
+ if(tag)tag.textContent='Static preview \u00b7 WebGL unavailable on this device';}
+canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();webglFallback();});
+async function initWorld(){
+let THREE,TEX;
+try{THREE=await import('./vendor/three.module.min.js');({TEX}=await import('./textures.js'));}
+catch(e){webglFallback();return;}
+// WebGL2 check before compiling the scene
+try{const probe=document.createElement('canvas');
+ if(!probe.getContext('webgl2')){webglFallback();return;}}catch(e){webglFallback();return;}
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const isMobile=Math.min(innerWidth,innerHeight)<720;
 let seed=1337;const rng=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
@@ -214,8 +224,8 @@ const readScroll=()=>{const d=document.documentElement;
  scroll=d.scrollTop/Math.max(1,d.scrollHeight-innerHeight);};
 addEventListener('scroll',readScroll,{passive:true});readScroll();
 addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;},{passive:true});
-function resize(){renderer.setSize(innerWidth,innerHeight,false);
- camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();}
+function resize(){const w=Math.max(1,innerWidth),h=Math.max(1,innerHeight);renderer.setSize(w,h,false);
+ camera.aspect=w/h;camera.updateProjectionMatrix();}
 addEventListener('resize',resize);resize();
 const clock=new THREE.Clock();let prev=0,slowFrames=0,detailOn=true;
 renderer.setAnimationLoop(()=>{
@@ -240,4 +250,14 @@ renderer.setAnimationLoop(()=>{
  if(!reduced){ring.rotation.z=t*.22;ring2.rotation.z=-t*.3;dust.rotation.y=t*.02;}
  cyan.intensity=11+Math.sin(t*2)*3;amber.intensity=8+scrollSm*7;
  renderer.render(scene,camera);});
-}catch(e){canvas.style.display='none';document.body.classList.add('no-webgl');}
+}catch(e){webglFallback();}
+}
+// Defer heavy scene compile until idle / #world near viewport; resize guards 0x0.
+let started=false;
+const start=()=>{if(started)return;started=true;initWorld();};
+if('requestIdleCallback' in window)requestIdleCallback(start,{timeout:2500});
+else setTimeout(start,350);
+const worldSec=document.getElementById('world');
+if(worldSec&&'IntersectionObserver' in window){
+ const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();start();}},
+  {rootMargin:'600px 0px'});io.observe(worldSec);}
