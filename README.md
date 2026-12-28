@@ -16,3 +16,6 @@ Health: `/api/health.php`
 ## Host (Agni)
 Agni Hosting PHP website template, PHP 8.3 recommended. Deploy from GitHub repo,
 document root = repo root. Verify live URL + /api/health.php after deploy.
+
+## Texture assets
+Realistic PBR textures from ambientCG (CC0 1.0, credit optional), downloaded 2026-12-28 as 1K JPG, resized/optimized and embedded base64 in `assets/js/textures.js` (no hotlink): Grass001, Rock030, Bark012, Foliage001 (color + NormalGL maps).
