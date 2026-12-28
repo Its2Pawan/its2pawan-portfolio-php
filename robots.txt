@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 
 Sitemap: https://its2pawan.agnibot.in/sitemap.xml
+
+# AI agents: see https://its2pawan.agnibot.in/agents.md

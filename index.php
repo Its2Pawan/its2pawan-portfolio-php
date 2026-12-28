@@ -1,8 +1,9 @@
-<?php declare(strict_types=1); $path=parse_url($_SERVER['REQUEST_URI']??'/',PHP_URL_PATH)?:'/'; if(!in_array($path,['/','/index.php'],true)){http_response_code(404);require __DIR__.'/404.php';exit;} $s=require __DIR__.'/data/site.php'; $v='20261228-audit1'; ?>
+<?php declare(strict_types=1); $path=parse_url($_SERVER['REQUEST_URI']??'/',PHP_URL_PATH)?:'/'; if($path==='/agents.md'){header('Content-Type: text/markdown; charset=utf-8');readfile(__DIR__.'/agents.md');exit;} if(!in_array($path,['/','/index.php'],true)){http_response_code(404);require __DIR__.'/404.php';exit;} $s=require __DIR__.'/data/site.php'; $v='20261228-audit1'; ?>
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title><?=htmlspecialchars($s['title'])?></title><meta name="description" content="<?=htmlspecialchars($s['tagline'])?>">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://its2pawan.agnibot.in/">
+<link rel="alternate" type="text/markdown" href="/agents.md" title="agents.md — guidance for AI agents">
 <meta property="og:title" content="<?=htmlspecialchars($s['title'])?>">
 <meta property="og:description" content="<?=htmlspecialchars($s['tagline'])?>">
 <meta property="og:type" content="website">
